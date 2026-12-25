@@ -34,7 +34,6 @@ const definition: ChartDefinition = {
             formatter: (params: any) =>
               `${params.name}\n${params.value}${unit ? ` ${unit}` : ""} (${params.percent}%)`,
             color: "#FFF",
-            fontSize: 11,
             fontWeight: 600,
           },
           data: d.stages,

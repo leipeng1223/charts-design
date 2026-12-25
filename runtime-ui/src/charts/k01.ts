@@ -28,7 +28,6 @@ const definition: ChartDefinition = {
             show: true,
             position: "outside",
             formatter: "{b}",
-            fontSize: 10,
             color: tokens.palette.ink,
           },
           labelLine: { length: 10, length2: 10 },

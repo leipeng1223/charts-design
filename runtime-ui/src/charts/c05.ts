@@ -24,7 +24,6 @@ const definition: ChartDefinition = {
         formatter: (params: any) =>
           `<div class="font-bold text-primary-strong mb-1">${params[0].name}</div><div class="flex items-center justify-between gap-4"><span class="text-ink-muted">NPS 满意度得分:</span><span class="font-mono font-bold text-primary">${params[0].value} 分</span></div>`,
       },
-      grid: { top: 38, bottom: 38, left: 10, right: 25, containLabel: true },
       xAxis: {
         type: "value",
         min: 60,
@@ -45,7 +44,7 @@ const definition: ChartDefinition = {
         data: d.categories,
         axisTick: { show: false },
         axisLine: { lineStyle: { color: "#94A3B8", width: 1.2 } },
-        axisLabel: { color: "#0F172A", fontSize: 12, fontWeight: 700 },
+        axisLabel: { color: "#0F172A", fontWeight: 700 },
       },
       series: [
         {
@@ -72,7 +71,6 @@ const definition: ChartDefinition = {
             distance: 6,
             formatter: "{c}分",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
           z: 2,
@@ -99,7 +97,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -133,7 +131,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -171,7 +169,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

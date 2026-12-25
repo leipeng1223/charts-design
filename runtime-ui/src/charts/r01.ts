@@ -65,7 +65,6 @@ const definition: ChartDefinition = {
             position: "top",
             formatter: (params: any) => params.data[2],
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
           markLine: {

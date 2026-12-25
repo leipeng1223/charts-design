@@ -23,7 +23,7 @@ const definition: ChartDefinition = {
           "box-shadow: 0 4px 14px rgba(18, 59, 93, 0.08); border-radius: 6px;",
         formatter: (params: any) => {
           const v = params.value;
-          return `<div class="font-bold text-primary-strong mb-1">${params.name}</div><div class="space-y-0.5 text-xs">${[5, 4, 3, 2, 1].map((valueIndex: any, index: any) => `<div class="flex justify-between gap-4"><span class="text-ink-muted">${tooltipLabels[4 - index]}:</span><span class="font-mono font-bold text-primary">${v[valueIndex]}${units[4 - index] || ""}</span></div>`).join("")}</div>`;
+          return `<div class="font-bold text-primary-strong mb-1">${params.name}</div><div class="space-y-0.5">${[5, 4, 3, 2, 1].map((valueIndex: any, index: any) => `<div class="flex justify-between gap-4"><span class="text-ink-muted">${tooltipLabels[4 - index]}:</span><span class="font-mono font-bold text-primary">${v[valueIndex]}${units[4 - index] || ""}</span></div>`).join("")}</div>`;
         },
       },
       xAxis: {
@@ -74,7 +74,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -108,7 +108,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -146,7 +146,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

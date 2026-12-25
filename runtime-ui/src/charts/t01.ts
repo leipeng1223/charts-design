@@ -77,7 +77,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -111,7 +111,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -149,7 +149,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

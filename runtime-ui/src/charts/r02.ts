@@ -21,7 +21,7 @@ const definition: ChartDefinition = {
         extraCssText:
           "box-shadow: 0 4px 14px rgba(18, 59, 93, 0.08); border-radius: 6px;",
         formatter: (params: any) =>
-          `<div class="font-bold text-primary-strong mb-1">${params.data[3]}</div><div class="space-y-0.5 text-xs">${params.data
+          `<div class="font-bold text-primary-strong mb-1">${params.data[3]}</div><div class="space-y-0.5">${params.data
             .slice(0, 3)
             .map(
               (value: any, index: any) =>
@@ -67,7 +67,6 @@ const definition: ChartDefinition = {
             position: "top",
             formatter: (params: any) => params.data[3],
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
         },
@@ -93,7 +92,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -127,7 +126,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -165,7 +164,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

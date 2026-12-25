@@ -27,7 +27,7 @@ const definition: ChartDefinition = {
           radius: ["15%", "85%"],
           center: ["50%", "52%"],
           data: d.hierarchy,
-          label: { rotate: "radial", fontSize: 10, color: "#FFF" },
+          label: { rotate: "radial", color: "#FFF" },
           itemStyle: { borderColor: "#FFF", borderWidth: 2 },
         },
       ],

@@ -39,7 +39,7 @@ const definition: ChartDefinition = {
         itemHeight: 10,
         itemGap: 14,
         data: ["预算配额", "实际创收"],
-        textStyle: { fontSize: 10, color: tokens.palette.inkMuted },
+        textStyle: { color: tokens.palette.inkMuted },
       },
       xAxis: { type: "category", data: d.clusters, axisTick: { show: false } },
       yAxis: {
@@ -55,14 +55,12 @@ const definition: ChartDefinition = {
         {
           name: "预算配额",
           type: "bar",
-          barWidth: 16,
           data: d.budget,
           itemStyle: { color: tokens.palette.primarySoft },
         },
         {
           name: "实际创收",
           type: "bar",
-          barWidth: 16,
           data: d.actual,
           itemStyle: { color: tokens.palette.primary },
           label: {
@@ -71,7 +69,6 @@ const definition: ChartDefinition = {
             distance: 6,
             formatter: "¥{c}亿",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
         },
@@ -97,7 +94,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -129,9 +126,9 @@ const definition: ChartDefinition = {
     const optionSeries = Array.isArray(option.series) ? option.series : [];
     optionSeries.forEach((series: any, index: any) => {
       if (seriesLabels[index]) series.name = seriesLabels[index];
-      if (series.label && units[index])
+      if (series.label && (units[index] || units[0]))
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -169,7 +166,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

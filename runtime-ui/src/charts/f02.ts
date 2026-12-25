@@ -37,7 +37,7 @@ const definition: ChartDefinition = {
           data: d.nodes,
           links: d.links,
           lineStyle: { color: "source", curveness: 0.5, opacity: 0.18 },
-          label: { color: tokens.palette.ink, fontSize: 11, fontWeight: 700 },
+          label: { color: tokens.palette.ink, fontWeight: 700 },
         },
       ],
     };

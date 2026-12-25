@@ -40,8 +40,6 @@ const definition: ChartDefinition = {
         {
           name: "地面费用超支率",
           type: "bar",
-          barMaxWidth: 36,
-          barMinWidth: 6,
           data: d.overage.map((v: any) => ({
             value: v,
             itemStyle: {
@@ -57,7 +55,6 @@ const definition: ChartDefinition = {
             distance: 6,
             formatter: "{c}%",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
           markLine: {
@@ -74,7 +71,6 @@ const definition: ChartDefinition = {
                   formatter: "  5% 预警红线",
                   position: "insideStartTop",
                   color: tokens.palette.positive,
-                  fontSize: 10,
                   fontWeight: 600,
                   padding: [2, 6],
                   backgroundColor: "#FFFFFF",
@@ -108,7 +104,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -142,7 +138,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -180,7 +176,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

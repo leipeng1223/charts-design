@@ -24,7 +24,7 @@ const definition: ChartDefinition = {
         formatter: (params: any) => {
           const idx = params[0].dataIndex;
           const diff = (d.peakSeason[idx] - d.offSeason[idx]).toFixed(1);
-          return `<div class="font-bold text-primary-strong mb-1">${d.hubs[idx]} 航线客座率</div><div class="space-y-0.5 text-xs"><div class="flex justify-between gap-4"><span class="text-ink-muted">淡季基期:</span><span class="font-mono font-medium text-ink-muted">${d.offSeason[idx]}%</span></div><div class="flex justify-between gap-4"><span class="text-ink-muted">旺季当期:</span><span class="font-mono font-bold text-primary">${d.peakSeason[idx]}%</span></div><div class="flex justify-between gap-4 border-t border-slate-100 mt-1 pt-1"><span class="text-ink-muted">跃升跨度:</span><span class="font-mono font-bold text-positive">+${diff}pp</span></div></div>`;
+          return `<div class="font-bold text-primary-strong mb-1">${d.hubs[idx]} 航线客座率</div><div class="space-y-0.5"><div class="flex justify-between gap-4"><span class="text-ink-muted">淡季基期:</span><span class="font-mono font-medium text-ink-muted">${d.offSeason[idx]}%</span></div><div class="flex justify-between gap-4"><span class="text-ink-muted">旺季当期:</span><span class="font-mono font-bold text-primary">${d.peakSeason[idx]}%</span></div><div class="flex justify-between gap-4 border-t border-slate-100 mt-1 pt-1"><span class="text-ink-muted">跃升跨度:</span><span class="font-mono font-bold text-positive">+${diff}pp</span></div></div>`;
         },
       },
       legend: {
@@ -36,9 +36,8 @@ const definition: ChartDefinition = {
         itemHeight: 10,
         itemGap: 14,
         data: ["淡季基期", "旺季当期"],
-        textStyle: { fontSize: 10, color: tokens.palette.inkMuted },
+        textStyle: { color: tokens.palette.inkMuted },
       },
-      grid: { top: 38, bottom: 38, left: 10, right: 25, containLabel: true },
       xAxis: {
         type: "value",
         min: 60,
@@ -59,7 +58,7 @@ const definition: ChartDefinition = {
         data: d.hubs,
         axisTick: { show: false },
         axisLine: { lineStyle: { color: "#94A3B8", width: 1.2 } },
-        axisLabel: { color: "#0F172A", fontSize: 12, fontWeight: 700 },
+        axisLabel: { color: "#0F172A", fontWeight: 700 },
       },
       series: [
         {
@@ -85,7 +84,6 @@ const definition: ChartDefinition = {
             distance: 6,
             formatter: "{c}%",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
         },
@@ -111,7 +109,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -145,7 +143,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -183,7 +181,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

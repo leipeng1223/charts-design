@@ -24,7 +24,6 @@ const definition: ChartDefinition = {
         formatter: (params: any) =>
           `<div class="font-bold text-primary-strong mb-1">${params[0].name}</div><div class="flex items-center justify-between gap-4"><span class="text-ink-muted">战略达成进度:</span><span class="font-mono font-bold ${params[0].value >= 100 ? "text-positive" : "text-negative"}">${params[0].value}%</span></div>`,
       },
-      grid: { top: 38, bottom: 38, left: 10, right: 25, containLabel: true },
       xAxis: {
         type: "value",
         max: 130,
@@ -44,13 +43,12 @@ const definition: ChartDefinition = {
         data: d.metrics,
         axisTick: { show: false },
         axisLine: { lineStyle: { color: "#94A3B8", width: 1.2 } },
-        axisLabel: { color: "#0F172A", fontSize: 12, fontWeight: 700 },
+        axisLabel: { color: "#0F172A", fontWeight: 700 },
       },
       series: [
         {
           name: "实际完成达成率",
           type: "bar",
-          barWidth: 18,
           data: d.actual,
           itemStyle: { color: tokens.palette.primary },
           label: {
@@ -59,7 +57,6 @@ const definition: ChartDefinition = {
             distance: 6,
             formatter: "{c}%",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
           markLine: {
@@ -72,7 +69,6 @@ const definition: ChartDefinition = {
                   formatter: "100% 目标线",
                   position: "start",
                   color: tokens.palette.ink,
-                  fontSize: 10,
                   fontWeight: 600,
                   padding: [2, 6],
                   backgroundColor: "#FFFFFF",
@@ -106,7 +102,7 @@ const definition: ChartDefinition = {
             axis.axisLabel = {
               ...(axis.axisLabel || {}),
               formatter: (value: any) =>
-                `${value}${units[index] || units[0] || ""}`,
+                `${value}`,
             };
         });
     });
@@ -140,7 +136,7 @@ const definition: ChartDefinition = {
       if (seriesLabels[index]) series.name = seriesLabels[index];
       if (series.label && units[index])
         series.label.formatter = (params: any) =>
-          `${params.value}${units[index]}`;
+          `${params.value}`;
       if (series.type === "pie" && Array.isArray(series.data))
         series.data = series.data.map((item: any, itemIndex: any) => ({
           ...item,
@@ -178,7 +174,7 @@ const definition: ChartDefinition = {
                 ...(original.label || {}),
                 formatter:
                   labels[thresholdIndex] ||
-                  `${value}${units[index] || units[0] || ""}`,
+                  `${value}`,
               },
             };
           },

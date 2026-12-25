@@ -20,7 +20,7 @@ const definition: ChartDefinition = {
         extraCssText:
           "box-shadow: 0 4px 14px rgba(18, 59, 93, 0.08); border-radius: 6px;",
         formatter: (params: any) =>
-          `<div class="font-bold text-primary-strong mb-1">${params.name}</div><div class="text-xs text-ink-muted">${tooltipLabels[0]}${params.value == null ? "" : `: ${params.value}${units[0] || ""}`}</div>`,
+          `<div class="font-bold text-primary-strong mb-1">${params.name}</div><div class="text-ink-muted">${tooltipLabels[0]}${params.value == null ? "" : `: ${params.value}${units[0] || ""}`}</div>`,
       },
       series: [
         {
@@ -35,7 +35,6 @@ const definition: ChartDefinition = {
             position: "right",
             formatter: "{b}",
             color: tokens.palette.ink,
-            fontSize: 10,
             fontWeight: 600,
           },
           lineStyle: { color: tokens.palette.primary, curveness: 0.2 },

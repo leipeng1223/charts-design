@@ -32,7 +32,6 @@ const definition: ChartDefinition = {
             position: "inside",
             formatter: "{b}\n{c}%",
             color: "#FFF",
-            fontSize: 11,
             fontWeight: 600,
           },
           data: d.shares,

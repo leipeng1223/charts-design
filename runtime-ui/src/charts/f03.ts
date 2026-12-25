@@ -40,7 +40,6 @@ const definition: ChartDefinition = {
             show: true,
             formatter: (params: any) => params.value[2] + "%",
             color: "#FFFFFF",
-            fontSize: 11,
             fontWeight: 600,
           },
           itemStyle: { borderColor: "#FFFFFF", borderWidth: 2 },

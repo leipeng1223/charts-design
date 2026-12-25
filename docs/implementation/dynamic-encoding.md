@@ -47,7 +47,7 @@
 
 ## 排名展示与无结果状态
 
-`c03` 支持 `topSeries`（按当前筛选净值合计降序取前 N 个系列）、`pinnedSeries`（在 N 个名额内优先保留的系列）、`visibleCount`（默认显示 10 行，超出时启用分类轴滑条）、`barWidth` 和 `adjustableBarWidth`（阅读时调节条形宽度）。这些选项仅影响图形，原数据和完整数据表不裁剪；默认不合并未展示系列；设置 `otherSeriesLabel` 后将剩余系列合并为该名称，使柱长保留全部净值。`seriesRanking="category"` 按每个分类分别选取前 N 个系列；默认 `global` 按当前筛选范围整体选取。组件描述应说明展示范围。
+`c03` 支持 `topSeries`（按当前筛选净值合计降序取前 N 个系列）、`pinnedSeries`（在 N 个名额内优先保留的系列）、`visibleCount`（指定首屏分类数，省略时按实际绘图区和并排柱数计算，超出时启用分类轴滑条）、`barWidth` 和 `adjustableBarWidth`（阅读时调节条形宽度）。这些选项仅影响图形，原数据和完整数据表不裁剪；默认不合并未展示系列；设置 `otherSeriesLabel` 后将剩余系列合并为该名称，使柱长保留全部净值。`seriesRanking="category"` 按每个分类分别选取前 N 个系列；默认 `global` 按当前筛选范围整体选取。组件描述应说明展示范围。
 
 `emptyText` 设置无结果提示。保留卡片和操作区，以居中灰色文本提示，无旧点、旧柱或旧明细；恢复有结果时移除提示。动态提示框显示在指针附近，边界不足时换边。
 

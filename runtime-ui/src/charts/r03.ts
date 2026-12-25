@@ -48,7 +48,6 @@ const definition: ChartDefinition = {
             show: true,
             formatter: (params: any) => params.value[2].toFixed(2),
             color: "#FFFFFF",
-            fontSize: 10,
             fontWeight: 600,
           },
           itemStyle: { borderColor: "#FFFFFF", borderWidth: 2 },
